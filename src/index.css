@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root { --background: 32 43% 96%; --foreground: 20 30% 15%; --card: 40 50% 99%; --primary: 2 65% 39%; --primary-foreground: 40 50% 99%; --muted: 30 28% 91%; --muted-foreground: 20 12% 39%; --border: 28 25% 83%; --copper: 17 48% 27%; --cream: 38 64% 92%; --success: 151 48% 27%; --radius: 1rem; }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; margin: 0; }
+  button, a, input { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 4px; }
+  button { transition: transform 180ms, opacity 180ms; }
+  button:active:not(:disabled) { transform: scale(.98); }
+  button:disabled { cursor: not-allowed; opacity: .65; }
+  ::selection { background: hsl(var(--cream)); color: hsl(var(--primary)); }
+}
+@layer components {
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.2em]; }
+  .paper { @apply bg-card border border-border rounded-2xl; box-shadow: 0 8px 28px hsl(var(--copper) / .04); }
+  .primary-button { @apply min-h-11 rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground hover:opacity-90 disabled:opacity-60; }
+  .secondary-button { @apply min-h-11 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold hover:bg-muted; }
+}

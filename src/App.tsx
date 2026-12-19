@@ -1,0 +1,8 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import Index from '@/pages/Index';
+import NotFound from '@/pages/NotFound';
+export default function App() {
+  return <TooltipProvider><BrowserRouter><Routes><Route path="/" element={<Index />} /><Route path="*" element={<NotFound />} /></Routes><Toaster position="bottom-right" richColors closeButton toastOptions={{ style: { fontFamily: 'DM Sans, sans-serif' } }} /></BrowserRouter></TooltipProvider>;
+}
